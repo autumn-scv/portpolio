@@ -65,6 +65,28 @@
   .kpi span { font-size: 13.5px; color: var(--sub); }
   .how { margin-top: 30px; }
   .how li { font-size: 13.5px; }
+
+  /* 프로젝트 경계 표시 */
+  .band { position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: var(--c, #2b2f36); }
+  .chap { position: absolute; top: 16px; right: 64px; font-size: 11.5px; font-weight: 700; color: var(--c, #2b2f36); letter-spacing: .4px; }
+  /* 목차 */
+  .toc { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .toc th { font-size: 12.5px; color: var(--sub); font-weight: 700; text-align: left; padding: 8px 10px; border-bottom: 2px solid var(--rule); }
+  .toc td { font-size: 13.5px; line-height: 1.5; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .toc td.nm { font-size: 16px; font-weight: 800; white-space: nowrap; border-left: 5px solid var(--c); }
+  .toc td.nm small { display: block; font-size: 12px; font-weight: 400; color: var(--sub); margin-top: 2px; }
+  .toc td.pp { white-space: nowrap; color: var(--sub); text-align: right; }
+  /* 구성도 */
+  .arch svg { width: 100%; display: block; }
+  .arch svg text { font-family: Pretendard, sans-serif; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--sub); margin-top: 8px; flex-wrap: wrap; }
+  .legend span::before { content: ""; display: inline-block; width: 12px; height: 10px; margin-right: 5px; vertical-align: -1px; border: 1.5px solid #1b1f24; }
+  .legend .m::before { background: #1b1f24; } .legend .t::before { border-style: dashed; border-color: #9aa1ab; }
+  .legend .a::before { border: none; border-top: 2px dashed #2f6fdb; height: 0; vertical-align: 3px; }
+  ol.flow { list-style: none; counter-reset: f; }
+  ol.flow li { counter-increment: f; padding-left: 30px; margin-bottom: 9px; }
+  ol.flow li::before { content: counter(f); width: 20px; height: 20px; border-radius: 50%; background: var(--c, #1b1f24); color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; top: 1px; left: 0; }
+  ol.flow li b { display: block; }
 @media screen{html{background:#e9e9ec}body>section{margin:24px auto;box-shadow:0 2px 12px rgba(0,0,0,.12)}}
 </style>
 </head>
@@ -74,8 +96,8 @@
 <section class="cover">
   <div style="align-self:center">
     <img class="photo" src="img/photo.jpg" alt="조가을 증명사진">
-    <h1>조가을:<br>사용자의 실수가 사고로<br>번지지 않게 설계하는 백엔드 개발자</h1>
-    <p class="intro">사람은 언젠가 실수한다는 전제로 설계합니다.<br>지운 문서는 바로 사라지지 않고 데이터로 남게, 지운 회의록은 되살릴 수 있고<br>중복으로 다시 생기지 않게, 여러 탭에서 동시에 써도 로그인이 풀리지 않게 만들었습니다.<br>왜 그렇게 정했는지는 설계 문서와 커밋 메시지에 남기고, 실제 DB와 Redis에서 직접 확인합니다.</p>
+    <h1>조가을:<br>편집하듯 데이터를 다루는<br>백엔드 개발자</h1>
+    <p class="intro">영상 편집에서는 장면을 잘라내도 원본은 남기고,<br>최종본에서 빼기로 한 장면은 확실히 뺍니다. 데이터도 그렇게 다룹니다.<br>secome에서는 지운 문서를 되살릴 수 있게 하되 같은 회의록은 다시 생기지 않게,<br>Tingle에서는 동의를 철회하면 매칭에 쓰인 사본까지 지워지게 만들었습니다.<br>왜 그렇게 정했는지는 설계 문서와 커밋 메시지에 남깁니다.</p>
     <dl class="contact">
       <dt>email</dt><dd>whgaeul@gmail.com</dd>
       <dt>github</dt><dd>github.com/autumn-scv</dd>
@@ -107,77 +129,29 @@
       <tr><td>2019.10</td><td>한국사능력검정시험 2급</td></tr>
     </table>
   </div>
-  <div class="pg">1</div>
+  <div class="pg"></div>
 </section>
 
-<!-- 청년 유치원 -->
-<section>
-  <div class="left">
-    <div class="shot"><img src="img/youthgarten-lecture.png" alt="청년 유치원 강의 화면" style="max-height:290px"><p>강의 화면 · 실제로 본 구간만 수강률에 반영</p></div>
-    <div class="shot"><img src="img/youthgarten-map.png" alt="청년 유치원 광장 맵" style="max-height:none"><p>광장 맵 · 맵과 캐릭터를 이미지 파일 없이 코드로 그렸다 (다른 접속자는 테스트용 가상 접속자)</p></div>
-  </div>
-  <div>
-    <p class="proj">청년 유치원 · 2026 대한민국 청년 CAREER FAIR AI 해커톤</p>
-    <h1>강의를 보고 AI 시험관과 실무 과제를 푸는<br>2D 메타버스 교육 서비스</h1>
-    <h2>프로젝트 개요</h2>
-    <table class="kv">
-      <tr><td>대회</td><td>대한상공회의소 주관, 예선 참가</td></tr>
-      <tr><td>기간</td><td>2026.11.19 ~ 11.23 (5일)</td></tr>
-      <tr><td>규모</td><td>4인 (FE 2, BE·AI 2), 팀 대표</td></tr>
-      <tr><td>역할</td><td>프론트엔드</td></tr>
-      <tr><td>기술</td><td>React 19, TypeScript, Phaser 4, TanStack Query, Vitest</td></tr>
-      <tr><td>배포</td><td>youthgarten.vercel.app</td></tr>
-    </table>
-    <h2>담당 역할</h2>
-    <table class="kv">
-      <tr><td>맵·캐릭터</td><td>2D 광장·강의실·시험장 맵, 캐릭터와 건물 픽셀 아트를 코드로 그림 (다음 쪽), 문 근처에서 건물 안이 보이는 미리보기</td></tr>
-      <tr><td>강의 화면</td><td>탭을 닫거나 새로고침·로그아웃해도 마지막으로 본 위치를 저장</td></tr>
-      <tr><td>연결 유지</td><td>인터넷이 잠깐 끊겨도 로그아웃되지 않고 다시 시도,<br>맵의 실시간 연결도 끊기면 자동으로 다시 연결</td></tr>
-      <tr><td>그 밖의 화면</td><td>로그인·가입, 화면 위 정보 표시(HUD)·튜토리얼, 여러 명이 함께 움직이는 기능 연동</td></tr>
-    </table>
-    <p class="note">구현에는 Claude Code·Codex CLI를 썼고, 화면·캐릭터 디자인 방향 결정과 코드 리뷰·수정·테스트는 직접 맡았습니다. 시험·결과 화면과 백엔드·AI 채점은 팀원 담당입니다.</p>
-  </div>
-  <div class="pg">2</div>
-</section>
 
-<!-- 청년 유치원 픽셀 아트 -->
-<section>
-  <div class="left">
-    <div class="shot"><img src="img/youthgarten-concept-hats.png" alt="컨셉 이미지의 레벨별 모자 색" style="max-height:none"><p>컨셉 이미지의 레벨별 모자 색 → 이 색을 그대로 코드 팔레트에 옮겼다</p></div>
-    <div class="shot"><img src="img/youthgarten-characters.png" alt="코드로 그린 캐릭터들" style="max-height:none"><p>코드로 그린 캐릭터 일부와 4방향 모습 · 같은 원복에 피부색·머리 모양·안경·가방 색만 바꿔 20명을 만든다</p></div>
-  </div>
-  <div>
-    <p class="proj">청년 유치원</p>
-    <h1>그림 파일 없이,<br>픽셀을 코드로 한 칸씩 찍었다</h1>
-    <h2>문제</h2>
-    <ul>
-      <li>5일 안에 맵·건물·캐릭터 그림이 모두 필요했다</li>
-      <li>레벨이 오르면 모자 색이 바뀌는 기획이라, 그림 파일로 만들면 캐릭터 수 × 레벨 수만큼 파일이 늘어난다</li>
-    </ul>
-    <h2>해결과정</h2>
-    <h3>판단</h3>
-    <ul>
-      <li>그림을 파일로 저장하지 않고, 실행할 때 코드가 픽셀을 찍어 만들면 색과 모양을 값 하나로 바꿀 수 있다</li>
-    </ul>
-    <h3>행동</h3>
-    <ul>
-      <li>칸 하나 찍기·사각형·선·타원·테두리를 그리는 작은 그리기 도구를 만들었다</li>
-      <li>컨셉 이미지에서 색을 뽑아 [밝음·기본·그늘] 3단계로 정리하고, 레벨별 모자 색도 여기에 넣었다</li>
-      <li>캐릭터는 48×64 칸 크기로, 4방향 × 걷기 4장 + 숨쉬기 1장을 그린다. 바닥 타일은 같은 시작값의 난수를 써서 매번 같은 무늬가 나온다</li>
-      <li>다 그린 그림은 게임 엔진(Phaser)에 이미지처럼 등록해 맵에서 바로 쓴다</li>
-    </ul>
-    <h2>결과</h2>
-    <ul>
-      <li>이미지 파일 0개로 캐릭터 20명, 학교·시험장 등 건물과 가구, 바닥 타일을 만들었다</li>
-      <li>레벨업은 캐릭터 정보의 레벨 값만 바꿔 그림을 다시 만들면 된다</li>
-    </ul>
-    <p class="note">구현에는 AI 코딩 도구를 썼고, 모양·색 결정과 결과 확인은 직접 했다. 캐릭터를 여러 명이 함께 움직이는 기능에 연결한 것은 팀원 작업 · 커밋 092fedc, 86a94ae (2026-11-20)</p>
-  </div>
-  <div class="pg">3</div>
+<!-- 목차 -->
+<section style="display:block">
+  <p class="proj">Contents</p>
+  <h1>프로젝트 한눈에 보기</h1>
+  <table class="toc">
+    <tr><th style="width:150px">프로젝트</th><th style="width:150px">기간 · 규모</th><th style="width:210px">내 역할</th><th style="width:250px">기술</th><th>대표 결과</th><th style="width:60px;text-align:right">쪽</th></tr>
+    <tr style="--c:#2f6fdb"><td class="nm">Tingle<small>키링 기반 오프라인 소개팅</small></td><td>2026.10 ~ 11 (6주)<br>6인</td><td>백엔드<br>인증 · 가입 · 동의 · 매칭 제안</td><td>Java 21, Spring Boot 4, JPA, PostgreSQL 17, Testcontainers</td><td>동의를 철회하면 원본뿐 아니라 사본·매칭 근거의 종교 정보까지 삭제</td><td class="pp" data-ref="Tingle"></td></tr>
+    <tr style="--c:#1f9d62"><td class="nm">G-shared<small>유휴 GPU 공유 AI 학습 플랫폼</small></td><td>2026.08 ~ 09<br>6인</td><td>백엔드 · 프론트<br>develop 통합</td><td>Java 21, Spring Boot 4, JPA, MySQL 8, Redis, Next.js</td><td>8개 요청이 동시에 토큰을 바꿔도 교체 1번, 도난 오판 0번</td><td class="pp" data-ref="G-shared"></td></tr>
+    <tr style="--c:#7a4fd0"><td class="nm">secome<small>회의록이 문서로 남는 협업 플랫폼</small></td><td>2026.06.30 ~ 08.09 (6주)<br>6인</td><td>백엔드<br>문서 · 폴더 · 삭제/복구</td><td>Spring Boot, JPA, PostgreSQL, Flyway</td><td>문서 API 8개, 지운 데이터가 모든 조회에서 자동으로 빠지는 soft delete</td><td class="pp" data-ref="secome"></td></tr>
+    <tr style="--c:#d6457a"><td class="nm">청년 유치원<small>2D 메타버스 교육 (AI 해커톤)</small></td><td>2026.11.19 ~ 11.23 (5일)<br>4인, 팀 대표</td><td>프론트엔드</td><td>React 19, TypeScript, Phaser 4</td><td>이미지 파일 없이 코드로 캐릭터 20명과 맵을 그림</td><td class="pp" data-ref="청년 유치원"></td></tr>
+    <tr style="--c:#3a8fb7"><td class="nm">nona<small>개인 포트폴리오 사이트</small></td><td>2026.08<br>개인</td><td>기획 · 화면 · 배포</td><td>Figma, Vue 3, Vercel</td><td>Figma로 38화면 설계 후 배포까지 혼자 완료</td><td class="pp" data-ref="nona"></td></tr>
+    <tr style="--c:#c77a12"><td class="nm">혼자소누리<small>코딩 없이 만드는 쇼핑몰</small></td><td>2026.06.22 ~ 06.26<br>2인</td><td>프론트엔드 · 백엔드 일부</td><td>Vue, Django</td><td>화면부터 API까지 둘이서 일주일 만에 완성</td><td class="pp" data-ref="혼자소누리"></td></tr>
+  </table>
+  <div class="pg"></div>
 </section>
 
 <!-- Tingle 개요 -->
-<section>
+<section style="--c:#2f6fdb">
+  <div class="band"></div><div class="chap">PROJECT 01 · Tingle</div>
   <div class="left">
     <div class="shot"><img src="img/tingle-landing.png" alt="Tingle 소개 웹페이지" style="max-height:none"><p>서비스 소개 웹페이지 (팀원 제작)</p></div>
     <div class="shot"><img src="img/tingle-app.png" alt="Tingle 앱 화면" style="max-height:285px"><p>앱 화면 · 매칭 제안 → 추천 질문 → 대화. "우리가 만난 이유"와 추천 질문을 저장·전달하는 백엔드를 맡았다 (앱은 팀원 제작)</p></div>
@@ -202,11 +176,27 @@
     </table>
     <p class="note">앱(Kotlin Multiplatform), AI 서버, 키링 펌웨어, 배포 인프라는 팀원 담당입니다.</p>
   </div>
-  <div class="pg">4</div>
+  <div class="pg"></div>
+</section>
+
+
+<!-- Tingle 구조 -->
+<section style="--c:#2f6fdb">
+  <div class="band"></div><div class="chap">PROJECT 01 · Tingle</div>
+  <div class="left"><div class="arch"><svg data-arch='{"nodes": [["key", 20, 20, 150, 52, "블루투스 키링", "만남 기록", "team"], ["app", 20, 140, 150, 52, "앱", "Kotlin Multiplatform", "team"], ["api", 240, 110, 190, 112, "Spring Boot API", "인증 · 가입 · 동의\n매칭 제안 · 매칭 이유", "mine"], ["sso", 240, 12, 190, 46, "소셜 로그인", "네이버 OIDC", "ext"], ["db", 240, 270, 190, 52, "PostgreSQL 17", "회원 · 동의 · 매칭 기록", "store"], ["ai", 455, 140, 95, 52, "AI 서버", "", "team"]], "edges": [["key", "app", "만남 기록", ""], ["app", "api", "요청", ""], ["app", "sso", "로그인", "auth"], ["api", "db", "", ""], ["api", "ai", "", "team"]]}' data-h="340"></svg><div class="legend"><span class="m">내가 맡은 부분</span><span class="t">팀원 담당</span><span class="a">로그인·인증 흐름</span></div></div></div>
+  <div>
+    <p class="proj">Tingle</p>
+    <h1>서비스 구조와<br>내가 만든 기능</h1>
+    <h2>내가 만든 핵심 기능</h2>
+    <ol class="flow"><li><b>가입 · 동의</b>가입 단계에서 약관과 선택 동의를 받고, 동의하지 않은 종교·자기소개·사진은 저장 자체를 막는다 (403)</li><li><b>로그인</b>소셜 로그인 뒤 로그인 유지 토큰을 발급한다. 네이버 로그인을 표준 방식(OIDC)으로 바꾸고, 한 계정은 기기 1대에서만 쓰게 했다</li><li><b>매칭 제안</b>키링이 기록한 만남을 매칭 제안으로 연결하고, "왜 잘 맞는지" 매칭 이유를 저장해 앱이 조회하게 했다</li><li><b>운영</b>로그인 시도 횟수 제한, 오류마다 추적 번호, 서버 상태 확인 API, 배포 안내서(포팅 매뉴얼)</li></ol>
+    <p class="note">앱·키링 펌웨어·AI 서버·배포 인프라는 팀원 담당. 동의 철회 처리는 다음 장에서 자세히 설명합니다.</p>
+  </div>
+  <div class="pg"></div>
 </section>
 
 <!-- Tingle 동의 철회 -->
-<section>
+<section style="--c:#2f6fdb">
+  <div class="band"></div><div class="chap">PROJECT 01 · Tingle</div>
   <div class="left"><div class="seq"><div class="t bad">Before — 원본만 삭제</div><svg data-seq='{"actors":["사용자","API","DB"],"msgs":[[0,1,"종교 정보 동의 철회"],[1,2,"프로필의 종교 값 삭제"],[2,2,"과거 설정 사본·매칭 근거엔 그대로 남음","bad"],[1,0,"200 — 사본은 계속 쓰일 수 있음","bad"]]}'></svg></div><div class="seq"><div class="t good">After — 사본까지 폐기</div><svg data-seq='{"actors":["사용자","API","DB"],"msgs":[[0,1,"종교 정보 동의 철회"],[1,2,"다른 작업 잠시 멈춤 → 원본·사본 삭제"],[2,2,"중복 접수 막는 키만 표시로 남김","good"],[1,0,"200 — 철회한 정보가 어디에도 안 남음","good"]]}'></svg></div></div>
   <div>
     <p class="proj">Tingle</p>
@@ -236,11 +226,12 @@
     </ul>
     <p class="note">실제 PostgreSQL을 띄워 돌리는 통합 테스트(Testcontainers) · 커밋 c4918e6b (2026-11-02), d7eda97d (2026-11-04)</p>
   </div>
-  <div class="pg">5</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 6. G-shared 개요 -->
-<section>
+<section style="--c:#1f9d62">
+  <div class="band"></div><div class="chap">PROJECT 02 · G-shared</div>
   <div class="left">
     <div class="shot"><img src="img/gshared-03-dashboard.png" alt="G-shared 대시보드"><p>대시보드 화면</p></div>
     <div class="shot"><img src="img/gshared-05-job-wizard.png" alt="G-shared 작업 등록"><p>학습 작업 등록 화면</p></div>
@@ -265,11 +256,27 @@
     </table>
     <p class="note">블록체인 컨트랙트와 AI 스케줄러는 팀원 담당입니다.</p>
   </div>
-  <div class="pg">6</div>
+  <div class="pg"></div>
+</section>
+
+
+<!-- G-shared 구조 -->
+<section style="--c:#1f9d62">
+  <div class="band"></div><div class="chap">PROJECT 02 · G-shared</div>
+  <div class="left"><div class="arch"><svg data-arch='{"nodes": [["web", 10, 120, 120, 60, "웹 화면", "Next.js", "mine"], ["api", 210, 100, 170, 100, "Spring Boot API", "견적 · 주문 · 작업\n진행 상태(SSE) · 인증", "mine"], ["redis", 420, 20, 130, 52, "Redis", "기기별 로그인 토큰", "store"], ["mysql", 420, 120, 130, 52, "MySQL 8", "주문 · 작업", "store"], ["gpu", 210, 262, 170, 50, "GPU 제공자 PC", "생존 신호 전송", "team"], ["sch", 420, 222, 130, 46, "AI 스케줄러", "", "team"], ["chain", 10, 262, 140, 50, "블록체인 컨트랙트", "예치 · 정산", "team"]], "edges": [["web", "api", "요청", ""], ["api", "redis", "토큰 교체", "auth"], ["api", "mysql", "", ""], ["gpu", "api", "생존 신호", ""], ["api", "sch", "", "team"], ["web", "chain", "", "team"]]}' data-h="330"></svg><div class="legend"><span class="m">내가 맡은 부분</span><span class="t">팀원 담당</span><span class="a">로그인·인증 흐름</span></div></div></div>
+  <div>
+    <p class="proj">G-shared</p>
+    <h1>서비스 구조와<br>내가 만든 기능</h1>
+    <h2>내가 만든 핵심 기능</h2>
+    <ol class="flow"><li><b>로그인 유지</b>기기마다 토큰 칸을 따로 두고(<code>refresh:{userId}:{fid}</code>), Redis에서 한 번에 교체한다 (다음 장)</li><li><b>주문 흐름</b>사용자가 고른 GPU 등급이 견적 → 주문 → 작업까지 바뀌지 않고 이어지게 했다</li><li><b>진행 상태</b>학습 진행 상황을 화면에 실시간으로 보내고(SSE), 생존 신호 처리와 상태 점검이 서로 막지 않게 작업 스레드를 나눴다</li><li><b>화면 · 통합</b>예치 금액·정산 기한 표시와 작업 종료 알림을 만들고, 팀원 MR을 검토해 develop에 합쳤다</li></ol>
+    <p class="note">블록체인 컨트랙트와 AI 스케줄러는 팀원 담당. 토큰 교체 Lua 스크립트는 AI 코딩 도구로 작성하고, 실제 Redis 동시 요청 테스트로 검증했습니다.</p>
+  </div>
+  <div class="pg"></div>
 </section>
 
 <!-- 7. G-shared 토큰 -->
-<section>
+<section style="--c:#1f9d62">
+  <div class="band"></div><div class="chap">PROJECT 02 · G-shared</div>
   <div class="left"><div class="seq"><div class="t bad">Before — 탭 두 개가 동시에 재발급</div><svg data-seq='{"actors":["탭 A","탭 B","API","Redis"],"msgs":[[0,2,"refresh(R1)"],[1,2,"refresh(R1)"],[2,3,"R2 저장, 이어 R3로 덮어씀"],[2,0,"200 (R2) — 쿠키와 서버가 어긋남","bad"],[0,2,"다음 재발급 → 도난으로 오판"],[2,0,"401 — 로그인 끊김","bad"]]}'></svg></div><div class="seq"><div class="t good">After — 한 번에 교체 + 여유 시간</div><svg data-seq='{"actors":["탭 A","탭 B","API","Redis"],"msgs":[[0,2,"refresh(R1)"],[1,2,"refresh(R1)"],[2,3,"한 번에 처리: 교체 1 · 여유 1"],[2,0,"200 (R2)","good"],[2,1,"200 (같은 R2)","good"],[0,2,"다음 재발급 → 정상 교체","good"]]}'></svg></div></div>
   <div>
     <p class="proj">G-shared</p>
@@ -298,11 +305,12 @@
     </ul>
     <p class="note">AI 리뷰 반영: 교체 결과를 알 수 없을 때 서버 오류(500) 대신 안전한 쪽(도난 처리)으로 닫고, 여유 시간 경계·옛 버전 토큰 테스트 5건 추가 · 커밋 45a5908, bdf8d4b (2026-09-28)</p>
   </div>
-  <div class="pg">7</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 2. secome 개요 -->
-<section>
+<section style="--c:#7a4fd0">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
   <div class="left">
     <div class="shot"><img src="img/secome-doc-detail.png" alt="secome 문서 상세"><p>문서 상세 화면 · 폴더 경로(문서 › 명세서 › API)와 본문</p></div>
     <div class="kpi">
@@ -335,20 +343,37 @@
     </table>
     <p class="note">AI 회의록 생성, 음성을 글자로 바꾸는 처리(STT), 자동 배포(CI/CD)는 팀원 담당입니다.</p>
   </div>
-  <div class="pg">8</div>
+  <div class="pg"></div>
+</section>
+
+
+<!-- secome 구조 -->
+<section style="--c:#7a4fd0">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
+  <div class="left"><div class="arch"><svg data-arch='{"nodes": [["web", 10, 120, 120, 56, "웹 화면", "문서 탐색기 · 회의록", "team"], ["api", 210, 90, 180, 116, "Spring Boot API", "문서 API 8개 · 폴더\n삭제 · 회의록 복구", "mine"], ["db", 430, 112, 120, 72, "PostgreSQL", "Flyway\ndeleted_at 기록", "store"], ["rec", 10, 262, 140, 50, "회의 녹음", "", "team"], ["stt", 210, 262, 80, 50, "STT", "음성→글자", "team"], ["ai", 310, 262, 80, 50, "AI", "회의록 생성", "team"]], "edges": [["web", "api", "요청", ""], ["api", "db", "", ""], ["rec", "stt", "", "team"], ["stt", "ai", "", "team"], ["ai", "api", "회의록", "team"]]}' data-h="330"></svg><div class="legend"><span class="m">내가 맡은 부분</span><span class="t">팀원 담당</span><span class="a">로그인·인증 흐름</span></div></div></div>
+  <div>
+    <p class="proj">secome</p>
+    <h1>서비스 구조와<br>내가 만든 기능</h1>
+    <h2>내가 만든 핵심 기능</h2>
+    <ol class="flow"><li><b>문서 API 8개</b>생성 · 목록 · 상세 · 트리 · 수정 · 이동 · 이름 변경 · 삭제를 설계·구현하고 테스트했다</li><li><b>폴더 구조</b>문서 안에 문서를 넣던 구조를 폴더로 바꾸고, 폴더와 문서를 한 번에 내려 주는 트리 API를 만들었다 (설계 기록 ADR 0011)</li><li><b>삭제 · 복구</b>지워도 데이터가 남는 삭제(soft delete)를 모든 조회에 자동 적용하고, 회의록 복구 API를 만들었다</li><li><b>팀 규칙</b>팀 코딩 규칙 문서와 이슈·MR 양식을 쓰고, 응답 이름을 parentId → folderId로 통일했다</li></ol>
+    <p class="note">STT·AI 회의록 생성·화면·자동 배포(CI/CD)는 팀원 담당. 각 기능의 문제 해결 과정은 이어지는 쪽에서 설명합니다.</p>
+  </div>
+  <div class="pg"></div>
 </section>
 
 <!-- secome 화면 모음 -->
-<section style="display:block">
+<section style="--c:#7a4fd0; display:block">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
   <p class="proj">secome</p>
   <h1>실제 화면</h1>
   <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 24px"><div class="shot"><img src="img/secome-dashboard.png" alt="대시보드" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>대시보드 · 문서 수와 카테고리, 최신 회의록</p></div><div class="shot"><img src="img/secome-explorer.png" alt="문서 탐색기" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>문서 탐색기 · 폴더와 문서를 한 화면에</p></div><div class="shot"><img src="img/secome-menu.png" alt="오른쪽 클릭 메뉴" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>오른쪽 클릭 메뉴 · 이름 변경·이동·삭제</p></div><div class="shot"><img src="img/secome-delete.png" alt="폴더 삭제 확인" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>폴더 삭제 확인 · 안에 든 폴더·문서 수를 먼저 알려 줌</p></div><div class="shot"><img src="img/secome-minutes-list.png" alt="회의록 목록" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>회의록 목록 · 끝난 회의마다 회의록 하나</p></div><div class="shot"><img src="img/secome-minutes.png" alt="회의록 상세" style="max-height:none;aspect-ratio:16/10;object-fit:cover"><p>회의록 상세 · 결정 사항이 문서로 남음</p></div></div>
   <p class="note">로컬에서 직접 실행해 찍은 화면 (데모 데이터). 화면은 프론트엔드 팀원이 만들었고, 문서·폴더의 생성·조회·이동·삭제를 처리하는 백엔드 API를 맡았다. 폴더를 지우면 안의 폴더·문서도 같은 시각으로 "지움" 표시하고 행은 남긴다.</p>
-  <div class="pg">9</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 3. secome 휴지통 -->
-<section>
+<section style="--c:#7a4fd0">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
   <div class="left"><div class="seq"><div class="t bad">Before — 하드 삭제</div><svg data-seq='{"actors":["사용자","API","DB"],"msgs":[[0,1,"DELETE /folders/{id}"],[1,2,"DELETE folders"],[2,2,"연쇄 삭제(CASCADE) → 안의 문서도 사라짐","bad"],[1,0,"204 — 복구 불가","bad"]]}'></svg></div><div class="seq"><div class="t good">After — 소프트 삭제</div><svg data-seq='{"actors":["사용자","API","DB"],"msgs":[[0,1,"DELETE /folders/{id}"],[1,2,"지운 시각 t 기록 (안의 것도 같은 t)"],[2,2,"살아 있는 것만 담는 인덱스","good"],[1,0,"204 — 행은 남고 t로 묶임","good"]]}'></svg></div></div>
   <div>
     <p class="proj">secome</p>
@@ -379,11 +404,12 @@
     </ul>
     <p class="note">자동 조건은 여러 행을 한꺼번에 고치는 UPDATE문에는 붙지 않아서, 그곳엔 <code>AND deleted_at IS NULL</code>을 직접 넣었다 · 커밋 641ccf2, 4019c01, e8b51df (2026-08-03)</p>
   </div>
-  <div class="pg">10</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 4. secome 회의록 -->
-<section>
+<section style="--c:#7a4fd0">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
   <div class="left"><div class="seq"><div class="t bad">Before — 필터가 지워진 회의록을 가림</div><svg data-seq='{"actors":["프론트","API","AI","DB"],"msgs":[[0,1,"POST /minutes"],[1,3,"회의록 찾기 → 없음 (지운 건 가려짐)"],[1,2,"회의록 생성 (최대 3분)"],[1,3,"저장 → 중복 규칙에 걸림","bad"],[1,0,"409 — AI 비용만 낭비","bad"]]}'></svg></div><div class="seq"><div class="t good">After — 호출 전에 판별</div><svg data-seq='{"actors":["클라이언트","API","AI","DB"],"msgs":[[0,1,"POST /minutes"],[1,3,"지운 것까지 찾기 → 지워짐"],[1,0,"409 — 지워진 회의록 있음","good"],[0,1,"PATCH /minutes/restore"],[1,0,"200 + 되살린 본문","good"]]}'></svg></div></div>
   <div>
     <p class="proj">secome</p>
@@ -410,11 +436,12 @@
     </ul>
     <p class="note">휴지통은 행을 지우지 않고 <code>deleted_at</code>만 기록하는 soft delete · 복구는 자동 조건을 거치지 않는 SQL로 처리하고, 되살릴 게 없으면 404 · 누가 편집하는 중에 지우면 충돌(409)로 알림 (낙관적 락) · 커밋 09e2765, 9743420 (2026-08-04)</p>
   </div>
-  <div class="pg">11</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 5. secome 폴더 -->
-<section>
+<section style="--c:#7a4fd0">
+  <div class="band"></div><div class="chap">PROJECT 03 · secome</div>
   <div class="left"><div class="seq"><div class="t bad">Before — 본문까지 통째로 읽음</div><svg data-seq='{"actors":["프론트","API","DB"],"msgs":[[0,1,"GET /documents/tree"],[1,2,"SELECT * FROM documents"],[2,1,"id·제목 + 본문 전체","bad"],[1,0,"본문은 버리고 목록만 응답"]]}'></svg></div><div class="seq"><div class="t good">After — 폴더 목록 + 필요한 칸만</div><svg data-seq='{"actors":["프론트","API","DB"],"msgs":[[0,1,"GET /projects/{id}/tree"],[1,2,"폴더 + 문서(id, 제목, 폴더)"],[2,1,"본문 없이 필요한 열만","good"],[1,0,"폴더·문서가 함께 담긴 목록","good"]]}'></svg></div></div>
   <div>
     <p class="proj">secome</p>
@@ -443,41 +470,43 @@
     </ul>
     <p class="note">테스트용 DB(H2)는 테이블 사이 연결 규칙을 만들지 않아 연쇄 삭제를 못 잡는다 → 실제 PostgreSQL에 DB 변경을 적용했다 되돌리며 확인 · 커밋 f8fb942 (07-28), 1041e68 (07-29)</p>
   </div>
-  <div class="pg">12</div>
+  <div class="pg"></div>
 </section>
 
-<!-- 9. 혼자소누리 -->
-<section>
+<!-- 청년 유치원 -->
+<section style="--c:#d6457a">
+  <div class="band"></div><div class="chap">PROJECT 04 · 청년 유치원</div>
   <div class="left">
-    <div class="shot"><img src="img/sonuri-01-home.png" alt="혼자소누리 메인"><p>메인 화면</p></div>
-    <div class="shot"><img src="img/sonuri-02-login.png" alt="혼자소누리 로그인"><p>로그인 화면</p></div>
+    <div class="shot"><img src="img/youthgarten-lecture.png" alt="청년 유치원 강의 화면" style="max-height:290px"><p>강의 화면 · 실제로 본 구간만 수강률에 반영</p></div>
+    <div class="shot"><img src="img/youthgarten-map.png" alt="청년 유치원 광장 맵" style="max-height:none"><p>광장 맵 · 맵과 캐릭터를 이미지 파일 없이 코드로 그렸다 (다른 접속자는 테스트용 가상 접속자)</p></div>
   </div>
   <div>
-    <p class="proj">혼자소누리</p>
-    <h1>화면부터 API까지,<br>둘이서 일주일 만에</h1>
+    <p class="proj">청년 유치원 · 2026 대한민국 청년 CAREER FAIR AI 해커톤</p>
+    <h1>강의를 보고 AI 시험관과 실무 과제를 푸는<br>2D 메타버스 교육 서비스</h1>
     <h2>프로젝트 개요</h2>
     <table class="kv">
-      <tr><td>소개</td><td>코딩 없이 쇼핑몰을 만드는 서비스 (Vue + Django)</td></tr>
-      <tr><td>기간</td><td>2026.06.22 ~ 06.26</td></tr>
-      <tr><td>규모</td><td>2인</td></tr>
+      <tr><td>대회</td><td>대한상공회의소 주관, 예선 참가</td></tr>
+      <tr><td>기간</td><td>2026.11.19 ~ 11.23 (5일)</td></tr>
+      <tr><td>규모</td><td>4인 (FE 2, BE·AI 2), 팀 대표</td></tr>
+      <tr><td>역할</td><td>프론트엔드</td></tr>
+      <tr><td>기술</td><td>React 19, TypeScript, Phaser 4, TanStack Query, Vitest</td></tr>
+      <tr><td>배포</td><td>youthgarten.vercel.app</td></tr>
     </table>
     <h2>담당 역할</h2>
     <table class="kv">
-      <tr><td>프론트엔드</td><td>로그인·회원가입, 커뮤니티·고객센터 목록/상세/작성, 유튜브 연동, 관리자 화면(대시보드, 카테고리·공지 등록·수정·삭제, 회원 목록, 영상 관리), 몰·상품·마이페이지·튜토리얼 화면</td></tr>
-      <tr><td>백엔드</td><td>문의·커뮤니티 기능 구현, 쇼핑몰·회원·상품·카테고리 일부</td></tr>
+      <tr><td>맵·캐릭터</td><td>2D 광장·강의실·시험장 맵, 캐릭터·건물 픽셀 아트를 이미지 파일 0개로 코드로 그림 (캐릭터 20명), 문 근처에서 건물 안이 보이는 미리보기</td></tr>
+      <tr><td>강의 화면</td><td>탭을 닫거나 새로고침·로그아웃해도 마지막으로 본 위치를 저장</td></tr>
+      <tr><td>연결 유지</td><td>인터넷이 잠깐 끊겨도 로그아웃되지 않고 다시 시도,<br>맵의 실시간 연결도 끊기면 자동으로 다시 연결</td></tr>
+      <tr><td>그 밖의 화면</td><td>로그인·가입, 화면 위 정보 표시(HUD)·튜토리얼, 여러 명이 함께 움직이는 기능 연동</td></tr>
     </table>
-    <h2>배운 것</h2>
-    <ul>
-      <li>화면에 필요한 데이터를 API 단계부터 맞춰 두면 붙이는 단계에서 어긋날 일이 줄어든다</li>
-      <li>그래서 secome에서는 응답 필드명 하나를 고칠 때도 프론트엔드가 쓰는지부터 확인했고, 팀 규칙·MR 양식도 먼저 만들었다</li>
-    </ul>
-    <p class="note">AI 스튜디오(Segment Anything·Stable Diffusion)는 팀원 담당입니다.</p>
+    <p class="note">구현에는 Claude Code·Codex CLI를 썼고, 화면·캐릭터 디자인 방향 결정과 코드 리뷰·수정·테스트는 직접 맡았습니다. 시험·결과 화면과 백엔드·AI 채점은 팀원 담당입니다.</p>
   </div>
-  <div class="pg">13</div>
+  <div class="pg"></div>
 </section>
 
 <!-- 8. nona -->
-<section>
+<section style="--c:#3a8fb7">
+  <div class="band"></div><div class="chap">PROJECT 05 · nona</div>
   <div class="left">
     <div class="shot"><img src="img/nona-home.png" alt="nona 메인"><p>메인 화면 · nona-woad.vercel.app</p></div>
     <div class="shot"><img src="img/nona-works.png" alt="nona 작업물 목록"><p>작업물 목록 화면</p></div>
@@ -507,31 +536,38 @@
     </ul>
     <p class="note">코드는 AI와 함께 짰고, 무엇을 만들지(Figma)·요구사항 정리·실행 확인·구조 결정은 직접 했습니다.</p>
   </div>
-  <div class="pg">14</div>
+  <div class="pg"></div>
 </section>
 
-<!-- 10. 개발 전 경험 -->
-<section style="grid-template-columns: 1fr; align-content: center;">
-  <div>
-    <p class="proj">Before Development</p>
-    <h1>개발 전에도, 어긋나기 전에 막는 사람이었습니다</h1>
-    <h2>PTSD 인식개선 다큐 · 책임 PD</h2>
-    <ul>
-      <li>2025 · 동아대 캡스톤 팀 '사담 프로덕션' 11인 · 부산소방재난본부 협업</li>
-      <li>영상 편집을 맡고 11인 팀을 이끌며 의견을 조율해 기한 안에 완성했고, 부산광역시 소방재난본부장 표창(2025.08.20)을 받았습니다</li>
-    </ul>
-    <h2>나이키 직원 매장 · 3년 9개월</h2>
-    <ul>
-      <li>2022.03 ~ 2025.11 주말 근무 · 재고와 매장 진열(VMD) 관리</li>
-      <li>화면의 재고와 진열대의 실제 수량이 어긋나면 고객과의 약속을 지킬 수 없다는 것을 배웠고, 요청이 오기 전에 부족한 사이즈를 채워 두는 습관을 들였습니다</li>
-    </ul>
-    <h2>BAPPY · 책GPT · 기획/UI 설계</h2>
-    <ul>
-      <li>1인 가구 공동 주문 앱(3인, 화면 흐름 20여 개, 가까운 사람끼리 묶어 근처 장소에서 받기), 기억으로 책을 찾는 AI 검색(5인, 3단계 화면 흐름)</li>
-      <li>구현 없이 기획·UI만 맡았고, 그린 것을 만들지 못한다는 한계 때문에 개발을 시작했습니다</li>
-    </ul>
+<!-- 9. 혼자소누리 -->
+<section style="--c:#c77a12">
+  <div class="band"></div><div class="chap">PROJECT 06 · 혼자소누리</div>
+  <div class="left">
+    <div class="shot"><img src="img/sonuri-01-home.png" alt="혼자소누리 메인"><p>메인 화면</p></div>
+    <div class="shot"><img src="img/sonuri-02-login.png" alt="혼자소누리 로그인"><p>로그인 화면</p></div>
   </div>
-  <div class="pg">15</div>
+  <div>
+    <p class="proj">혼자소누리</p>
+    <h1>화면부터 API까지,<br>둘이서 일주일 만에</h1>
+    <h2>프로젝트 개요</h2>
+    <table class="kv">
+      <tr><td>소개</td><td>코딩 없이 쇼핑몰을 만드는 서비스 (Vue + Django)</td></tr>
+      <tr><td>기간</td><td>2026.06.22 ~ 06.26</td></tr>
+      <tr><td>규모</td><td>2인</td></tr>
+    </table>
+    <h2>담당 역할</h2>
+    <table class="kv">
+      <tr><td>프론트엔드</td><td>로그인·회원가입, 커뮤니티·고객센터 목록/상세/작성, 유튜브 연동, 관리자 화면(대시보드, 카테고리·공지 등록·수정·삭제, 회원 목록, 영상 관리), 몰·상품·마이페이지·튜토리얼 화면</td></tr>
+      <tr><td>백엔드</td><td>문의·커뮤니티 기능 구현, 쇼핑몰·회원·상품·카테고리 일부</td></tr>
+    </table>
+    <h2>배운 것</h2>
+    <ul>
+      <li>화면에 필요한 데이터를 API 단계부터 맞춰 두면 붙이는 단계에서 어긋날 일이 줄어든다</li>
+      <li>그래서 secome에서는 응답 필드명 하나를 고칠 때도 프론트엔드가 쓰는지부터 확인했고, 팀 규칙·MR 양식도 먼저 만들었다</li>
+    </ul>
+    <p class="note">AI 스튜디오(Segment Anything·Stable Diffusion)는 팀원 담당입니다.</p>
+  </div>
+  <div class="pg"></div>
 </section>
 
 <script>
@@ -553,6 +589,52 @@ document.querySelectorAll('svg[data-seq]').forEach((svg, n) => {
   });
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = s;
+});
+
+// 구성도: data-arch = {nodes:[[id,x,y,w,h,title,sub,kind]], edges:[[from,to,label,style]]}
+document.querySelectorAll('svg[data-arch]').forEach((svg, n) => {
+  const { nodes, edges } = JSON.parse(svg.dataset.arch);
+  const W = 560, H = +svg.dataset.h;
+  const N = {}; nodes.forEach(d => N[d[0]] = { x: d[1], y: d[2], w: d[3], h: d[4], t: d[5], s: d[6], k: d[7] });
+  const st = { mine: ['#1b1f24', '#1b1f24', '#fff', ''], team: ['#fff', '#9aa1ab', '#6b7280', '5 4'],
+               store: ['#f3f4f6', '#1b1f24', '#1b1f24', ''], ext: ['#fff', '#2f6fdb', '#2f6fdb', ''] };
+  const clip = (a, b) => { // a 상자 가장자리에서 b 중심 방향 점
+    const cx = a.x + a.w / 2, cy = a.y + a.h / 2, dx = b.x + b.w / 2 - cx, dy = b.y + b.h / 2 - cy;
+    const s = Math.min(Math.abs((a.w / 2) / (dx || 1e-9)), Math.abs((a.h / 2) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  };
+  const col = { '': '#1b1f24', auth: '#2f6fdb', team: '#9aa1ab' };
+  let s = `<defs>${Object.entries(col).map(([k, c]) => `<marker id="r${k || 'n'}${n}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join('')}</defs>`;
+  edges.forEach(([f, t, label, k]) => {
+    const a = N[f], b = N[t], [x1, y1] = clip(a, b), [x2, y2] = clip(b, a), c = col[k || ''];
+    const dash = k === 'auth' ? '6 4' : k === 'team' ? '3 3' : '';
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6" ${dash ? `stroke-dasharray="${dash}"` : ''} marker-end="url(#r${k || 'n'}${n})"/>`;
+    if (label) {
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, tw = label.length * 11 + 8;
+      s += `<rect x="${mx - tw / 2}" y="${my - 10}" width="${tw}" height="18" rx="3" fill="#fff"/><text x="${mx}" y="${my + 3.5}" font-size="11.5" text-anchor="middle" fill="${c}">${label}</text>`;
+    }
+  });
+  Object.values(N).forEach(d => {
+    const [bg, bd, fg, da] = st[d.k];
+    s += `<rect x="${d.x}" y="${d.y}" width="${d.w}" height="${d.h}" rx="7" fill="${bg}" stroke="${bd}" stroke-width="1.5" ${da ? `stroke-dasharray="${da}"` : ''}/>`;
+    const lines = d.s ? d.s.split('\n') : [];
+    const y0 = d.y + d.h / 2 - (lines.length * 15) / 2 + 4;
+    s += `<text x="${d.x + d.w / 2}" y="${y0}" font-size="14" font-weight="700" text-anchor="middle" fill="${fg}">${d.t}</text>`;
+    lines.forEach((l, i) => s += `<text x="${d.x + d.w / 2}" y="${y0 + 17 + i * 15}" font-size="11.5" text-anchor="middle" fill="${d.k === 'mine' ? '#d6d9de' : '#6b7280'}">${l}</text>`);
+  });
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = s;
+});
+// 쪽 번호와 목차의 쪽 범위
+const secs = [...document.querySelectorAll('section')], range = {};
+secs.forEach((sec, i) => {
+  const pg = sec.querySelector('.pg'); if (pg) pg.textContent = i + 1;
+  const p = sec.querySelector('.proj'); if (!p) return;
+  const nm = p.textContent.split('·')[0].trim();
+  (range[nm] = range[nm] || []).push(i + 1);
+});
+document.querySelectorAll('[data-ref]').forEach(td => {
+  const r = range[td.dataset.ref] || []; td.textContent = r.length > 1 ? `${r[0]}–${r[r.length - 1]}` : (r[0] || '');
 });
 </script>
 </body>
